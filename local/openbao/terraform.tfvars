@@ -2,6 +2,11 @@ address  = "http://127.0.0.1:8200"
 clusters = ["devsecops", "observability"]
 
 generated_secrets = {
+  "observability/elasticsearch" = {
+    values = {
+      otel-writer-password = 32
+    }
+  }
   "observability/grafana" = {
     values = {
       admin-password = 24
