@@ -1,0 +1,4 @@
+# CKV_TF_1 wants module sources pinned to a commit hash. The lab pins release
+# tags instead, and a ruleset in terraform-modules stops tags from being moved.
+skip-check:
+  - CKV_TF_1
