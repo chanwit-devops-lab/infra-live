@@ -1,0 +1,5 @@
+clusterName: ""
+nodeRole: ""
+instanceTypes: []
+maxCpu: 0
+tags: {}

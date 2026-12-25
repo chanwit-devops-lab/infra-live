@@ -1,0 +1,30 @@
+# Pods that do nothing but ask for CPU, so Karpenter has to add nodes for them.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scale-test
+  namespace: default
+spec:
+  replicas: 0
+  selector:
+    matchLabels: { app: scale-test }
+  template:
+    metadata:
+      labels: { app: scale-test }
+    spec:
+      nodeSelector: { pool: general }
+      terminationGracePeriodSeconds: 0
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65535
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: pause
+          image: registry.k8s.io/pause:3.10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          resources:
+            requests: { cpu: "1", memory: 64Mi }
+            limits: { memory: 64Mi }
