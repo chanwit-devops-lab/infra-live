@@ -7,6 +7,7 @@ cluster here is mostly its `terraform.tfvars`.
 |---|---|
 | `local/gitops` | Platform cluster that runs Argo CD |
 | `local/app-nonprod` | Vote app, nonprod |
+| `local/devsecops` | DefectDojo. Start it only when needed |
 | `local/argocd` | Installs Argo CD on `gitops` and registers the other clusters. Apply it last |
 
 CI only checks the code. Apply runs on the machine that hosts the clusters:
