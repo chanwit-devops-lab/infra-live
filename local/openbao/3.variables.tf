@@ -16,3 +16,19 @@ variable "generated_secrets" {
   }))
   default = {}
 }
+
+variable "registry_login" {
+  description = "Read-only ghcr.io login for private images. Raise revision after changing the token."
+  type = object({
+    clusters = set(string)
+    username = string
+    revision = optional(number, 1)
+  })
+}
+
+variable "registry_token" {
+  description = "Classic access token with only read:packages, from the macOS keychain."
+  type        = string
+  ephemeral   = true
+  sensitive   = true
+}
