@@ -5,13 +5,15 @@ cluster here is mostly its `terraform.tfvars`.
 
 | Directory | Cluster |
 |---|---|
-| `local/gitops` | Argo CD |
+| `local/gitops` | Platform cluster that runs Argo CD |
 | `local/app-nonprod` | Vote app, nonprod |
+| `local/argocd` | Installs Argo CD on `gitops` and registers the other clusters. Apply it last |
 
 CI only checks the code. Apply runs on the machine that hosts the clusters:
 
 ```bash
 export TF_VAR_ca_certificate_path="$HOME/.config/devops-lab/corporate-ca.pem"  # only behind a TLS-inspecting proxy
+export TF_VAR_ca_bundle_path="$HOME/.config/devops-lab/ca-bundle.pem"          # public roots plus that CA
 cd local/gitops
 terraform init
 terraform plan -out=.tfplan

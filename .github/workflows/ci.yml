@@ -12,7 +12,7 @@ jobs:
   terraform:
     uses: chanwit-devops-lab/ci-workflows/.github/workflows/terraform.yml@1.0.0
     with:
-      directories: '["local/gitops", "local/app-nonprod"]'
+      directories: '["local/gitops", "local/app-nonprod", "local/argocd"]'
 
   secrets:
     uses: chanwit-devops-lab/ci-workflows/.github/workflows/secret-scan.yml@1.0.0
