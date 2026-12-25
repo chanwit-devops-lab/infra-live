@@ -4,6 +4,7 @@ node_port          = 30100
 gitops_repo_url    = "https://github.com/chanwit-devops-lab/gitops.git"
 
 remote_clusters = {
-  app-nonprod = { labels = { env = "nonprod" } }
-  devsecops   = { labels = { env = "platform" } }
+  app-nonprod   = { labels = { env = "nonprod" } }
+  devsecops     = { labels = { env = "platform" } }
+  observability = { labels = { env = "platform" } }
 }

@@ -8,6 +8,7 @@ cluster here is mostly its `terraform.tfvars`.
 | `local/gitops` | Platform cluster that runs Argo CD |
 | `local/app-nonprod` | Vote app, nonprod |
 | `local/devsecops` | DefectDojo. Start it only when needed |
+| `local/observability` | Logs, metrics and traces of every cluster |
 | `local/argocd` | Installs Argo CD on `gitops` and registers the other clusters. Apply it after the clusters |
 | `local/openbao-bootstrap` | Namespace, unseal key and admin account for OpenBao. Apply it before Argo CD deploys OpenBao |
 | `local/openbao` | Logins and generated secrets in the running OpenBao |
