@@ -42,6 +42,13 @@ run out, AWS closes the account.
    aws/preflight.sh
    ```
 
+`env.sh` opens the Kubernetes API to every public address it finds for this
+machine. Behind a company proxy some of them are shared with other people, who
+still need AWS credentials to get in. The preflight check compares them with the
+address AWS recorded, which can take 15 minutes to appear after the first sign-in.
+The proxy can still switch to an address that was not seen, and `kubectl` then
+times out now and then.
+
 AWS does not say whether the free plan may create an EKS cluster. The preflight
 check cannot tell either; the first apply will.
 
@@ -94,8 +101,9 @@ in the console first: nodes from Karpenter would keep running.
 
 ## If something fails
 
-- **`kubectl` times out:** your public address changed. Run `source aws/env.sh`
-  and apply again.
+- **`kubectl` or Helm times out:** AWS sees an address that is not allowed. Run
+  `source aws/env.sh` and `aws/preflight.sh`. If AWS sees another address, add it
+  to `TF_VAR_api_allowed_cidrs` by hand, then plan and apply again.
 - **`kubectl` reports an unknown certificate:** the company proxy intercepts the
   connection. The EKS API uses a private CA, so this cannot be fixed with the CA
   bundle. Use a network without the proxy.

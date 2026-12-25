@@ -48,6 +48,14 @@ support=$(aws eks describe-cluster-versions --cluster-versions "$version" --quer
 if [ "$support" = STANDARD_SUPPORT ]; then ok "EKS answers, and $version is in standard support"
 else bad "EKS $version: ${support:-no answer}"; fi
 
+# The address AWS itself recorded for the sign-in check above, or an earlier one.
+seen=$(aws cloudtrail lookup-events --max-items 1 \
+  --lookup-attributes AttributeKey=EventName,AttributeValue=GetCallerIdentity \
+  --query 'Events[0].CloudTrailEvent' --output text | sed -n 's/.*"sourceIPAddress": *"\([^"]*\)".*/\1/p')
+if [ -z "$seen" ]; then bad "AWS has not recorded this machine's address yet. Run this again in 15 minutes"
+elif grep -qF "\"$seen/32\"" <<<"${TF_VAR_api_allowed_cidrs:-}"; then ok "AWS sees $seen, which may reach the Kubernetes API"
+else bad "AWS sees $seen, which is not in TF_VAR_api_allowed_cidrs"; fi
+
 echo
 if [ "$failed" = 0 ]; then echo "Ready. Only a real apply shows whether the account may create an EKS cluster."
 else echo "Fix the lines marked FAIL before applying."; fi
