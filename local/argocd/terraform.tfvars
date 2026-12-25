@@ -5,6 +5,7 @@ gitops_repo_url    = "https://github.com/chanwit-devops-lab/gitops.git"
 
 remote_clusters = {
   app-nonprod   = { labels = { env = "nonprod" } }
+  app-prod      = { labels = { env = "prod" } }
   devsecops     = { labels = { env = "platform" } }
   observability = { labels = { env = "platform" } }
 }
