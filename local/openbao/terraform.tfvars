@@ -1,7 +1,12 @@
 address  = "http://127.0.0.1:8200"
-clusters = ["devsecops"]
+clusters = ["devsecops", "observability"]
 
 generated_secrets = {
+  "observability/grafana" = {
+    values = {
+      admin-password = 24
+    }
+  }
   "devsecops/defectdojo" = {
     values = {
       admin-password          = 24
