@@ -35,5 +35,17 @@ while you plan or apply it:
 kubectl --kubeconfig ~/.kube/devops-lab/gitops.yaml -n openbao port-forward svc/openbao 8200:8200
 ```
 
+It also needs the token that lets the app clusters pull private images. Create a
+classic access token on GitHub with only `read:packages`, and store it in the
+macOS keychain. The first command asks for the token without showing it:
+
+```bash
+security add-generic-password -U -s devops-lab-ghcr -a ghcr.io -w
+export TF_VAR_registry_token="$(security find-generic-password -s devops-lab-ghcr -w)"
+```
+
+To replace the token, store the new one, raise `registry_login.revision` in
+`local/openbao/terraform.tfvars` and apply.
+
 The unseal key is only in `../.state/openbao-bootstrap.tfstate` and in the
 cluster. Without it the stored secrets cannot be read.
