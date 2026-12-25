@@ -14,6 +14,8 @@ cluster here is mostly its `terraform.tfvars`.
 | `local/openbao-bootstrap` | Namespace, unseal key and admin account for OpenBao. Apply it before Argo CD deploys OpenBao |
 | `local/openbao` | Logins and generated secrets in the running OpenBao |
 
+The AWS lab has its own guide: [aws/README.md](aws/README.md).
+
 CI only checks the code. Apply runs on the machine that hosts the clusters:
 
 ```bash
