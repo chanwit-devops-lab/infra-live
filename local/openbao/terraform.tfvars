@@ -7,6 +7,11 @@ generated_secrets = {
       otel-writer-password = 32
     }
   }
+  "observability/elasticsearch-reader" = {
+    values = {
+      password = 32
+    }
+  }
   "observability/grafana" = {
     values = {
       admin-password = 24
