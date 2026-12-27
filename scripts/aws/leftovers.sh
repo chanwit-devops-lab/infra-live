@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Lists what still costs money in the region after a destroy. Reads only.
 set -uo pipefail
-: "${AWS_REGION:?run: source aws/env.sh}"
+: "${AWS_REGION:?run: source scripts/aws/env.sh}"
 
 found=0
 failed=0

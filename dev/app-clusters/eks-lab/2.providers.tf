@@ -1,6 +1,6 @@
 terraform {
   backend "local" {
-    path = "../../../.state/aws-eks-lab.tfstate"
+    path = "../../../../.state/aws-eks-lab.tfstate"
   }
 }
 

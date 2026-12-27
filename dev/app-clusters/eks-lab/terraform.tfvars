@@ -1,6 +1,6 @@
 name               = "eks-lab"
 region             = "ap-southeast-1"
-availability_zones = ["ap-southeast-1a", "ap-southeast-1b"]
+network            = "dev"
 kubernetes_version = "1.35"
 
 # The AWS free plan starts only instance types marked free tier eligible.

@@ -1,4 +1,4 @@
-# Source this in every terminal that works on AWS: source aws/env.sh
+# Source this in every terminal that works on AWS: source scripts/aws/env.sh
 export AWS_PROFILE=devops-lab
 export AWS_REGION=ap-southeast-1
 

@@ -8,9 +8,9 @@ variable "region" {
   type        = string
 }
 
-variable "availability_zones" {
-  description = "Zones to spread the nodes over."
-  type        = list(string)
+variable "network" {
+  description = "Existing network the cluster joins, by name."
+  type        = string
 }
 
 variable "kubernetes_version" {

@@ -1,5 +1,0 @@
-apiVersion: v2
-name: node-pool
-description: The nodes Karpenter may add to the cluster
-type: application
-version: 1.0.0

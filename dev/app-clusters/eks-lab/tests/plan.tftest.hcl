@@ -12,6 +12,12 @@ mock_provider "aws" {
   mock_data "aws_iam_session_context" {
     defaults = { issuer_arn = "arn:aws:iam::111122223333:user/test" }
   }
+  mock_data "aws_vpc" {
+    defaults = { id = "vpc-0123456789abcdef0" }
+  }
+  mock_data "aws_subnets" {
+    defaults = { ids = ["subnet-0123456789abcdef0", "subnet-0123456789abcdef1"] }
+  }
   mock_data "aws_region" {
     defaults = { region = "ap-southeast-1" }
   }
@@ -28,11 +34,6 @@ variables {
 
 run "plans_with_the_committed_values" {
   command = plan
-
-  assert {
-    condition     = helm_release.node_pool.wait && helm_release.node_pool.timeout >= 1200
-    error_message = "Destroy must wait for Karpenter's nodes, or they keep running and keep costing money."
-  }
 
   # Listed by AWS as free tier eligible; the free plan starts no other types.
   assert {

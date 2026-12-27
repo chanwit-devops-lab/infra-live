@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks an AWS account before the first apply. Reads only, creates nothing.
 set -uo pipefail
-: "${AWS_REGION:?run: source aws/env.sh}"
+: "${AWS_REGION:?run: source scripts/aws/env.sh}"
 
 types="c7i-flex.large m7i-flex.large"
 zones="ap-southeast-1a ap-southeast-1b"
