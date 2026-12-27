@@ -14,7 +14,6 @@ and its name says what that is: `<environment>/<owner>/<part>`.
 | `local/openbao/config` | Logins and secrets in the running OpenBao |
 | `local/observability/cluster` | Cluster for logs, metrics and traces |
 | `local/devsecops/cluster` | Cluster for DefectDojo. Start it only when needed |
-| `local/app-clusters/app-nonprod` | Cluster for apps, nonprod |
 | `local/app-clusters/app-prod` | Cluster for apps, prod: three workers, so it survives losing one |
 | `global/budget` | AWS budget with email alerts |
 | `dev/network` | AWS network that clusters join |
