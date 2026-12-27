@@ -3,6 +3,6 @@ data "terraform_remote_state" "cluster" {
 
   backend = "local"
   config = {
-    path = "${path.module}/../../../.state/${each.key}.tfstate"
+    path = "${path.module}/../../../../.state/${each.key}.tfstate"
   }
 }

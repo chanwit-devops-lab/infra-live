@@ -4,7 +4,7 @@ variable "address" {
 }
 
 variable "clusters" {
-  description = "Clusters that read secrets, named by their directory in local/."
+  description = "Clusters that read secrets, named by their state file."
   type        = set(string)
 }
 

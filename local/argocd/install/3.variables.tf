@@ -19,7 +19,7 @@ variable "gitops_repo_url" {
 }
 
 variable "remote_clusters" {
-  description = "Clusters to register besides gitops, keyed by their directory name in local/."
+  description = "Clusters to register besides gitops, keyed by their state file name."
   type = map(object({
     labels = optional(map(string), {})
   }))
