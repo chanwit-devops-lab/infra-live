@@ -4,7 +4,7 @@ Configuration of the lab's infrastructure. The logic lives in
 `terraform-modules`; a directory here is mostly its `terraform.tfvars`.
 
 **One directory is one state.** It holds what is created and destroyed together,
-and its name says what that is: `local/<owner>/<part>`.
+and its name says what that is: `<environment>/<owner>/<part>`.
 
 | Directory | Creates |
 |---|---|
@@ -16,13 +16,18 @@ and its name says what that is: `local/<owner>/<part>`.
 | `local/devsecops/cluster` | Cluster for DefectDojo. Start it only when needed |
 | `local/app-clusters/app-nonprod` | Cluster for apps, nonprod |
 | `local/app-clusters/app-prod` | Cluster for apps, prod: three workers, so it survives losing one |
+| `global/budget` | AWS budget with email alerts |
+| `dev/network` | AWS network that clusters join |
+| `dev/app-clusters/eks-lab` | EKS cluster that exists only while in use |
 
-On a new machine, apply them in this order:
+On a new machine, apply `local` in this order:
 
 1. Every cluster, in any order
 2. `local/openbao/bootstrap`
 3. `local/argocd/install`, then wait until Argo CD has started OpenBao
 4. `local/openbao/config`
+
+The AWS lab has its own guide: [docs/aws-lab.md](docs/aws-lab.md).
 
 CI only checks the code. Apply runs on the machine that hosts the clusters:
 
