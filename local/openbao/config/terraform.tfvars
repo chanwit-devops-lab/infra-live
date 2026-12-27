@@ -1,8 +1,8 @@
 address  = "http://127.0.0.1:8200"
-clusters = ["app-nonprod", "app-prod", "devsecops", "observability"]
+clusters = ["app-prod", "devsecops", "observability"]
 
 registry_login = {
-  clusters = ["app-nonprod", "app-prod"]
+  clusters = ["app-prod"]
   username = "ChanwitChatkamdee"
 }
 
