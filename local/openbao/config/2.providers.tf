@@ -1,6 +1,6 @@
 terraform {
   backend "local" {
-    path = "../../../.state/openbao.tfstate"
+    path = "../../../../.state/openbao.tfstate"
   }
 }
 
