@@ -1,7 +1,7 @@
 terraform {
   # Local state, kept outside the repo because it holds the unseal key.
   backend "local" {
-    path = "../../../.state/openbao-bootstrap.tfstate"
+    path = "../../../../.state/openbao-bootstrap.tfstate"
   }
 }
 
