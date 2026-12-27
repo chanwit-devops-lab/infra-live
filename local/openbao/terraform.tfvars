@@ -1,5 +1,10 @@
 address  = "http://127.0.0.1:8200"
-clusters = ["devsecops", "observability"]
+clusters = ["app-nonprod", "app-prod", "devsecops", "observability"]
+
+registry_login = {
+  clusters = ["app-nonprod", "app-prod"]
+  username = "ChanwitChatkamdee"
+}
 
 generated_secrets = {
   "observability/elasticsearch" = {
