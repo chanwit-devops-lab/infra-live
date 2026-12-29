@@ -15,7 +15,7 @@ and its name says what that is: `<environment>/<owner>/<part>`.
 | `local/observability/cluster` | Cluster for logs, metrics and traces |
 | `local/devsecops/cluster` | Cluster for DefectDojo. Start it only when needed |
 | `local/platform-dev/cluster` | Cluster where the platform team tries tools and new versions first |
-| `local/platform-dev/argocd` | Its own Argo CD, which reads the `gitops-platform` repo |
+| `local/platform-dev/secrets` | Grafana password on that cluster, which has no secret store |
 | `local/app-clusters/app-prod` | Cluster for apps, prod: three workers, so it survives losing one |
 | `global/budget` | AWS budget with email alerts |
 | `dev/network` | AWS network that clusters join |
@@ -23,12 +23,10 @@ and its name says what that is: `<environment>/<owner>/<part>`.
 
 On a new machine, apply `local` in this order:
 
-1. Every cluster, in any order
+1. Every cluster, in any order, then `local/platform-dev/secrets`
 2. `local/openbao/bootstrap`
 3. `local/argocd/install`, then wait until Argo CD has started OpenBao
 4. `local/openbao/config`
-
-`local/platform-dev` does not depend on the others: apply `cluster`, then `argocd`.
 
 The AWS lab has its own guide: [docs/aws-lab.md](docs/aws-lab.md).
 

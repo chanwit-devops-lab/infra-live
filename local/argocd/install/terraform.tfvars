@@ -7,4 +7,5 @@ remote_clusters = {
   app-prod      = { labels = { env = "prod" } }
   devsecops     = { labels = { env = "platform" } }
   observability = { labels = { env = "platform" } }
+  platform-dev  = { labels = { env = "dev" } }
 }
