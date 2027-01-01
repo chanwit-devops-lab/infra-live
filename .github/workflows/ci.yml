@@ -17,7 +17,7 @@ jobs:
     uses: chanwit-devops-lab/ci-workflows/.github/workflows/terraform.yml@1.2.0
     with:
       upload_results: ${{ github.event_name == 'push' }}
-      directories: '["global/budget", "dev/network", "dev/app-clusters/eks-lab", "local/argocd/cluster", "local/argocd/install", "local/openbao/bootstrap", "local/openbao/config", "local/observability/cluster", "local/devsecops/cluster", "local/platform-dev/cluster", "local/platform-dev/secrets", "local/app-clusters/app-prod"]'
+      directories: '["global/budget", "dev/network", "dev/app-clusters/eks-lab", "local/gitops/cluster", "local/gitops/argocd", "local/gitops/openbao-bootstrap", "local/gitops/openbao-config", "local/app-prod/cluster", "local/observability/cluster", "local/devsecops/cluster", "local/platform-dev/cluster", "local/platform-dev/secrets"]'
 
   secrets:
     permissions:
